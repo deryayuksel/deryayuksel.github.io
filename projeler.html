@@ -1,0 +1,470 @@
+<!DOCTYPE HTML>
+<html>
+	<head>
+		<title>Projeler | Derya Yüksel</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<meta name="description" content="Derya Yüksel'in akademik yayınları, bitirme tezleri ve kişisel projeleri." />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+		<link rel="stylesheet" href="assets/css/premium.css" />
+		<style>
+			::-webkit-scrollbar { width: 8px; }
+			::-webkit-scrollbar-track { background: transparent; }
+			::-webkit-scrollbar-thumb {
+				background-color: var(--text-soft);
+				border-radius: 20px;
+				border: 3px solid transparent;
+				background-clip: content-box;
+			}
+			::-webkit-scrollbar-thumb:hover { background-color: var(--accent); }
+
+			/* ── Featured Project Cards ─────────────────────── */
+			.featured-project {
+				background: var(--surface);
+				backdrop-filter: blur(14px);
+				border: 1px solid var(--border-color);
+				border-radius: 1.5rem;
+				box-shadow: 0 18px 40px var(--shadow-color);
+				overflow: hidden;
+				margin-bottom: 2rem;
+				transition: transform 0.3s ease, box-shadow 0.3s ease;
+			}
+			.featured-project:hover {
+				transform: translateY(-4px);
+				box-shadow: 0 28px 55px var(--shadow-color);
+			}
+			.featured-header {
+				padding: 2.5rem 2.5rem 1.5rem;
+				position: relative;
+				cursor: pointer;
+				user-select: none;
+				display: flex;
+				flex-direction: column;
+				gap: 1rem;
+			}
+			.featured-header h2 {
+				font-size: 1.75rem;
+				font-weight: 800;
+				color: var(--text-strong);
+				margin: 0;
+				padding-right: 2.5rem;
+				line-height: 1.3;
+			}
+			.expand-icon {
+				position: absolute;
+				top: 2.8rem;
+				right: 2.5rem;
+				font-size: 1.2rem;
+				color: var(--accent);
+				transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+				width: 32px;
+				height: 32px;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				background: var(--accent-soft);
+				border-radius: 50%;
+			}
+			.featured-project.expanded .expand-icon {
+				transform: rotate(180deg);
+			}
+			.project-tags {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.5rem;
+			}
+			.tag {
+				background: rgba(15, 118, 110, 0.1);
+				color: var(--accent-2);
+				padding: 0.35rem 0.9rem;
+				border-radius: 999px;
+				font-size: 0.82rem;
+				font-weight: 600;
+				border: 1px solid rgba(15, 118, 110, 0.2);
+				white-space: nowrap;
+			}
+			[data-theme="dark"] .tag {
+				background: rgba(45, 212, 191, 0.15);
+				border-color: rgba(45, 212, 191, 0.25);
+			}
+			.team-line {
+				font-size: 0.88rem;
+				color: var(--text-soft);
+				font-weight: 500;
+			}
+			.team-line strong { color: var(--text-strong); }
+
+			/* ── Expandable body ───────────────── */
+			.featured-body {
+				display: none;
+				padding: 0 2.5rem 2.5rem;
+				grid-template-columns: 1fr 1fr;
+				gap: 2.5rem;
+				align-items: start;
+				animation: fadeSlideIn 0.35s ease;
+			}
+			.featured-body.expanded { display: grid; }
+			@keyframes fadeSlideIn {
+				from { opacity: 0; transform: translateY(12px); }
+				to   { opacity: 1; transform: translateY(0); }
+			}
+			.project-details p {
+				color: var(--text-soft);
+				line-height: 1.85;
+				margin-bottom: 1.25rem;
+				font-size: 0.97rem;
+			}
+			.project-details h3 {
+				font-size: 1.1rem;
+				color: var(--accent);
+				margin-bottom: 0.6rem;
+				margin-top: 1.5rem;
+				font-weight: 700;
+			}
+			.project-details h3:first-child { margin-top: 0; }
+
+			/* ── Stat / Badge boxes ─────────────────────────── */
+			.project-stats {
+				display: grid;
+				grid-template-columns: repeat(2, 1fr);
+				gap: 1rem;
+				margin-top: 1.75rem;
+				padding-top: 1.75rem;
+				border-top: 1px solid var(--border-color);
+			}
+			.stat-box {
+				background: var(--surface-strong);
+				padding: 1rem;
+				border-radius: 0.85rem;
+				border: 1px solid var(--border-color);
+				text-align: center;
+			}
+			.stat-box .icon {
+				font-size: 1.4rem;
+				color: var(--accent);
+				margin-bottom: 0.4rem;
+			}
+			.stat-box span { display: block; font-weight: 700; color: var(--text-strong); font-size: 0.88rem; }
+			.stat-box small { display: block; color: var(--text-soft); font-size: 0.75rem; margin-top: 0.25rem; }
+
+			/* ── Project visual / placeholder ──────────────── */
+			.project-visuals { display: flex; flex-direction: column; gap: 1rem; }
+			.project-img-wrapper {
+				border-radius: 1rem;
+				overflow: hidden;
+				border: 1px solid var(--border-color);
+				box-shadow: 0 8px 20px var(--shadow-color);
+			}
+			.project-img-wrapper img { width: 100%; height: auto; display: block; transition: transform 0.5s ease; }
+			.project-img-wrapper:hover img { transform: scale(1.03); }
+			.case-visual {
+				border: 1px solid var(--border-color);
+				background: var(--surface);
+				border-radius: 1rem;
+				min-height: 180px;
+				display: flex;
+				flex-direction: column;
+				justify-content: center;
+				align-items: center;
+				text-align: center;
+				padding: 2rem;
+				gap: 0.75rem;
+			}
+			.case-visual i { font-size: 3.5rem; color: var(--accent); opacity: 0.8; }
+			.case-visual h4 { margin: 0; font-size: 0.95rem; color: var(--text-strong); }
+			.case-visual p { margin: 0; font-size: 0.8rem; color: var(--text-soft); }
+
+			/* ── Other projects grid ────────────────────────── */
+			.other-projects-grid {
+				display: grid;
+				grid-template-columns: repeat(2, 1fr);
+				gap: 1.25rem;
+				margin-top: 1rem;
+			}
+			.other-project-card {
+				background: var(--surface);
+				border: 1px solid var(--border-color);
+				border-radius: 1.25rem;
+				padding: 1.5rem;
+				display: flex;
+				flex-direction: column;
+				gap: 0.75rem;
+				transition: transform 0.3s ease, box-shadow 0.3s ease;
+				box-shadow: 0 8px 20px var(--shadow-color);
+			}
+			.other-project-card:hover {
+				transform: translateY(-4px);
+				box-shadow: 0 18px 36px var(--shadow-color);
+			}
+			.other-project-card .card-icon {
+				width: 44px; height: 44px;
+				background: var(--accent-soft);
+				border-radius: 12px;
+				display: flex; align-items: center; justify-content: center;
+				font-size: 1.2rem; color: var(--accent);
+			}
+			.other-project-card h3 {
+				font-size: 1rem; font-weight: 700;
+				color: var(--text-strong); margin: 0;
+				line-height: 1.4;
+			}
+			.other-project-card p {
+				font-size: 0.88rem; color: var(--text-soft);
+				line-height: 1.65; margin: 0; flex: 1;
+			}
+			.other-project-card .tech-pills {
+				display: flex; flex-wrap: wrap; gap: 0.4rem;
+			}
+			.tech-pill {
+				font-size: 0.72rem; font-weight: 600; padding: 0.25rem 0.6rem;
+				border-radius: 999px; background: var(--accent-soft); color: var(--accent);
+			}
+
+			/* ── Scroll reveal ──────────────────────────────── */
+			.reveal { opacity: 0; transform: translateY(24px); transition: all 0.7s cubic-bezier(0.5, 0, 0, 1); }
+			.reveal.active { opacity: 1; transform: translateY(0); }
+
+			/* ── Responsive ─────────────────────────────────── */
+			@media (max-width: 980px) {
+				.featured-body { grid-template-columns: 1fr; gap: 1.75rem; }
+				.other-projects-grid { grid-template-columns: 1fr; }
+			}
+			@media (max-width: 736px) {
+				.featured-header { padding: 1.75rem 1.75rem 1.25rem; }
+				.featured-header h2 { font-size: 1.35rem; }
+				.featured-body { padding: 0 1.75rem 1.75rem; }
+				.expand-icon { top: 2rem; right: 1.75rem; }
+			}
+		</style>
+	</head>
+	<body class="is-preload">
+
+		<!-- Wrapper -->
+			<div id="wrapper">
+
+				<!-- Main -->
+					<div id="main">
+						<div class="inner">
+
+							<!-- Header -->
+								<header id="header">
+									<a href="index.html" class="logo"><strong data-tr="Derya Yüksel" data-en="Derya Yuksel">Derya Yüksel</strong> <span data-tr="Portfolio" data-en="Portfolio">Portfolio</span></a>
+									<ul class="icons">
+										<li><a href="Derya_Yuksel_CV.pdf" class="cv-button" target="_blank"><i class="fas fa-file-pdf"></i> <span data-tr="CV İndir" data-en="Download CV">CV İndir</span></a></li>
+										<li><button id="lang-toggle" aria-label="Toggle language">TR</button></li>
+										<li><button id="theme-toggle" class="icon solid fa-moon" aria-label="Toggle dark mode"></button></li>
+										<li><a href="https://github.com/deryayuksel" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
+										<li><a href="https://www.linkedin.com/in/derya-yuksel/" class="icon brands fa-linkedin-in"><span class="label">LinkedIn</span></a></li>
+									</ul>
+								</header>
+
+							<!-- Section -->
+								<section id="projects" style="margin-top: 3rem;">
+									<header class="major">
+										<h2 data-tr="Projeler" data-en="Projects">Projeler</h2>
+									</header>
+									<p data-tr="Akademik yayınlar, bitirme tezleri ve kişisel girişimlerim." data-en="Academic publications, graduation theses, and personal initiatives.">Akademik yayınlar, bitirme tezleri ve kişisel girişimlerim.</p>
+
+									<!-- Featured Projects (rendered by JS) -->
+									<div id="featured-projects-container"></div>
+
+									<!-- Divider -->
+									<header class="major" style="margin-top: 3rem; margin-bottom: 1.5rem;">
+										<h2 style="font-size: 1.4rem;" data-tr="Diğer Projeler & Kişisel Çalışmalar" data-en="Other Projects & Personal Works">Diğer Projeler & Kişisel Çalışmalar</h2>
+									</header>
+
+									<!-- Other Projects Grid (rendered by JS) -->
+									<div class="other-projects-grid" id="other-projects-container"></div>
+								</section>
+						</div>
+					</div>
+
+				<!-- Sidebar -->
+					<div id="sidebar">
+						<div class="inner">
+							<!-- Menu -->
+								<nav id="menu">
+									<header class="major">
+										<h2 data-tr="Menü" data-en="Menu">Menu</h2>
+									</header>
+									<ul>
+										<li><a href="index.html"><i class="fas fa-home"></i> <span data-tr="Ana Sayfa" data-en="Home">Ana Sayfa</span></a></li>
+										<li><a href="projeler.html" class="active"><i class="fas fa-project-diagram"></i> <span data-tr="Projeler" data-en="Projects">Projeler</span></a></li>
+										<li><a href="kariyer.html"><i class="fas fa-briefcase"></i> <span data-tr="Kariyer Geçmişi" data-en="Career">Kariyer Geçmişi</span></a></li>
+										<li><a href="certificates.html"><i class="fas fa-certificate"></i> <span data-tr="Sertifikalar ve Belgeler" data-en="Certificates">Sertifikalar ve Belgeler</span></a></li>
+									</ul>
+								</nav>
+
+							<!-- Footer -->
+								<footer id="footer">
+									<p class="copyright" data-tr="&copy; 2026 Derya Yüksel. Tüm hakları saklıdır." data-en="&copy; 2026 Derya Yuksel. All rights reserved.">&copy; 2026 Derya Yüksel. Public profile data from GitHub and LinkedIn. Theme adapted from <a href="https://html5up.net">HTML5 UP</a>.</p>
+								</footer>
+
+						</div>
+					</div>
+
+			</div>
+
+		<!-- Scripts -->
+			<script src="assets/js/jquery.min.js"></script>
+			<script src="assets/js/browser.min.js"></script>
+			<script src="assets/js/breakpoints.min.js"></script>
+			<script src="assets/js/util.js"></script>
+			<script src="assets/js/main.js"></script>
+			<script src="portfolio-data.js"></script>
+            <script>
+                // ── Dynamic Project Rendering ──────────────────────────────────────────
+                (function() {
+                    const profile = window.portfolioProfile;
+                    if (!profile || !profile.projects) return;
+
+                    const lang = localStorage.getItem('lang') || 'tr';
+                    const featuredContainer = document.getElementById('featured-projects-container');
+                    const otherContainer = document.getElementById('other-projects-container');
+
+                    const featuredProjects = profile.projects.filter(p => p.featured);
+                    const otherProjects = profile.projects.filter(p => !p.featured);
+
+                    // ── Render Featured Projects ──────────────────────────────────────
+                    if (featuredContainer) {
+                        featuredContainer.innerHTML = featuredProjects.map(function(p) {
+                            const tags = (p.technologies || []).map(t => `<span class="tag">${t}</span>`).join('');
+                            const teamHtml = p.team ? `<p class="team-line"><strong data-tr="Ekip:" data-en="Team:">Ekip:</strong> ${p.team.join(', ')}${p.advisor ? `<br><strong data-tr="Danışman:" data-en="Advisor:">Danışman:</strong> ${p.advisor}` : ''}</p>` : '';
+
+                            const badgesHtml = (p.badges || []).length > 0 ? `
+                                <div class="project-stats">
+                                    ${p.badges.map(b => `
+                                    <div class="stat-box">
+                                        <i class="icon solid ${b.icon}"></i>
+                                        <span data-tr="${b.label}" data-en="${b.labelEn || b.label}">${b.label}</span>
+                                        <small data-tr="${b.sub}" data-en="${b.subEn || b.sub}">${b.sub}</small>
+                                    </div>`).join('')}
+                                </div>` : '';
+
+                            const githubLinks = (p.githubUrls || []).map(g =>
+                                `<li><a href="${g.url}" class="button small icon brands fa-github" target="_blank">${g.label}</a></li>`
+                            ).join('');
+                            const paperLink = p.paperUrl ? `<li><a href="${p.paperUrl}" class="button primary small icon solid fa-file-pdf" target="_blank" data-tr="Bildiriyi Oku" data-en="Read Paper">Bildiriyi Oku</a></li>` : '';
+                            const actionsHtml = (githubLinks || paperLink) ? `<ul class="actions small" style="margin-top: 1.75rem;">${githubLinks}${paperLink}</ul>` : '';
+
+                            const visualHtml = p.image
+                                ? `<div class="project-visuals"><div class="project-img-wrapper"><img src="${p.image}" alt="${lang === 'en' ? p.titleEn || p.title : p.title}"></div></div>`
+                                : `<div class="project-visuals"><div class="case-visual"><i class="fas fa-project-diagram"></i><h4 data-tr="${p.title}" data-en="${p.titleEn || p.title}">${p.title}</h4><p data-tr="${p.category}" data-en="${p.category}">${p.category}</p></div></div>`;
+
+                            const fullDesc = p.fullDescription ? `<p data-tr="${p.fullDescription}" data-en="${p.fullDescriptionEn || p.fullDescription}">${p.fullDescription}</p>` : '';
+
+                            return `
+                            <article class="featured-project reveal" id="${p.id}">
+                                <div class="featured-header" onclick="toggleProject('${p.id}')">
+                                    <h2 data-tr="${p.title}" data-en="${p.titleEn || p.title}">${p.title}</h2>
+                                    <i class="fas fa-chevron-down expand-icon"></i>
+                                    <div class="project-tags">${tags}</div>
+                                    ${teamHtml}
+                                </div>
+                                <div class="featured-body">
+                                    <div class="project-details">
+                                        <p data-tr="${p.description}" data-en="${p.descriptionEn || p.description}">${p.description}</p>
+                                        ${fullDesc}
+                                        ${badgesHtml}
+                                        ${actionsHtml}
+                                    </div>
+                                    ${visualHtml}
+                                </div>
+                            </article>`;
+                        }).join('');
+                    }
+
+                    // ── Render Other Projects ──────────────────────────────────────────
+                    if (otherContainer) {
+                        otherContainer.innerHTML = otherProjects.map(function(p, idx) {
+                            const techPills = (p.technologies || []).slice(0, 4).map(t => `<span class="tech-pill">${t}</span>`).join('');
+                            const icon = p.icon || 'fa-code';
+                            const githubBtn = (p.githubUrls || []).length > 0 ? `<a href="${p.githubUrls[0].url}" class="button small icon brands fa-github" target="_blank" style="margin-top: 0.5rem;">Repo</a>` : '';
+                            return `
+                            <div class="other-project-card reveal" style="transition-delay: ${(idx % 2) * 0.1}s">
+                                <div class="card-icon"><i class="fas ${icon}"></i></div>
+                                <h3 data-tr="${p.title}" data-en="${p.titleEn || p.title}">${p.title}</h3>
+                                <p data-tr="${p.description}" data-en="${p.descriptionEn || p.description}">${p.description}</p>
+                                <div class="tech-pills">${techPills}</div>
+                                ${githubBtn}
+                            </div>`;
+                        }).join('');
+                    }
+
+                    // Apply language after render
+                    if (window.applyLanguage) window.applyLanguage();
+                })();
+
+                // ── Toggle project expand/collapse ─────────────────────────────────────
+                window.toggleProject = function(id, forceOpen) {
+                    const project = document.getElementById(id);
+                    if (!project) return;
+                    const body = project.querySelector('.featured-body');
+                    const isExpanded = project.classList.contains('expanded');
+                    if (forceOpen || !isExpanded) {
+                        project.classList.add('expanded');
+                        body.classList.add('expanded');
+                        if (forceOpen) setTimeout(() => project.scrollIntoView({ behavior: 'smooth', block: 'center' }), 300);
+                    } else {
+                        project.classList.remove('expanded');
+                        body.classList.remove('expanded');
+                    }
+                };
+
+                // ── Deep-link via URL hash ─────────────────────────────────────────────
+                document.addEventListener('DOMContentLoaded', function() {
+                    if (window.location.hash) {
+                        const targetId = window.location.hash.substring(1);
+                        const target = document.getElementById(targetId);
+                        if (target && target.classList.contains('featured-project')) {
+                            setTimeout(() => window.toggleProject(targetId, true), 600);
+                        }
+                    }
+                });
+
+                // ── Scroll Reveal ─────────────────────────────────────────────────────
+                const observer = new IntersectionObserver(function(entries, obs) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting) { entry.target.classList.add('active'); obs.unobserve(entry.target); }
+                    });
+                }, { threshold: 0.08 });
+
+                document.addEventListener('DOMContentLoaded', function() {
+                    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+                });
+
+                // ── Theme Toggle ────────────────────────────────────────────────────────
+                (function() {
+                    const themeToggle = document.getElementById('theme-toggle');
+                    const saved = localStorage.getItem('theme');
+                    if (saved) {
+                        document.documentElement.setAttribute('data-theme', saved);
+                        if (saved === 'dark' && themeToggle) themeToggle.classList.replace('fa-moon', 'fa-sun');
+                    } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                        document.documentElement.setAttribute('data-theme', 'dark');
+                        if (themeToggle) themeToggle.classList.replace('fa-moon', 'fa-sun');
+                    }
+                    if (themeToggle) {
+                        themeToggle.addEventListener('click', function() {
+                            let theme = 'light';
+                            if (document.documentElement.hasAttribute('data-theme')) {
+                                document.documentElement.removeAttribute('data-theme');
+                                themeToggle.classList.replace('fa-sun', 'fa-moon');
+                            } else {
+                                document.documentElement.setAttribute('data-theme', 'dark');
+                                themeToggle.classList.replace('fa-moon', 'fa-sun');
+                                theme = 'dark';
+                            }
+                            localStorage.setItem('theme', theme);
+                        });
+                    }
+                })();
+            </script>
+            <script src="assets/js/global-lang.js"></script>
+            <script src="assets/js/dynamic-bg.js"></script>
+
+	</body>
+</html>
